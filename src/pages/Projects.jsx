@@ -9,7 +9,7 @@ const initialProjects = [
     description: 'A personal portfolio website to showcase my projects and skills.',
     tech_stack: 'React, Django, CSS',
     github_link: 'https://github.com/dammyprolific',
-    live_link: '',
+    live_link: 'https://my-portfolio-iss2.onrender.com/',
   },
   {
     id: 2,
