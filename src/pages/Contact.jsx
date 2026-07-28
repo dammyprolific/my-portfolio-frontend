@@ -6,7 +6,7 @@ import { FaXTwitter } from 'react-icons/fa6';
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [submitting, setSubmitting] = useState(false);
-  const [status, setStatus] = useState(null); // 'success' | 'error' | null
+  const [status, setStatus] = useState({ type: null, message: '' });
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -16,15 +16,25 @@ const Contact = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     setSubmitting(true);
-    setStatus(null);
-    API.post('/contact-messages/', formData)
+    setStatus({ type: null, message: '' });
+
+    const payload = new FormData();
+    Object.entries(formData).forEach(([key, value]) => payload.append(key, value));
+
+    API.post('/contact-messages/', payload)
       .then(() => {
-        setStatus('success');
+        setStatus({ type: 'success', message: '' });
         setFormData({ name: '', email: '', message: '' });
       })
       .catch((error) => {
+        const backendMessage =
+          error.response?.data?.detail ||
+          error.response?.data?.message ||
+          error.response?.data?.error ||
+          'The server could not process your message. Please try again in a moment.';
+
         console.error('Error sending message:', error);
-        setStatus('error');
+        setStatus({ type: 'error', message: backendMessage });
       })
       .finally(() => setSubmitting(false));
   };
@@ -82,13 +92,11 @@ const Contact = () => {
             {submitting ? 'Sending…' : 'Send message'} <FiSend />
           </button>
 
-          {status === 'success' && (
+          {status.type === 'success' && (
             <p style={{ color: 'var(--accent-2)', margin: 0 }}>Message sent — thanks for reaching out!</p>
           )}
-          {status === 'error' && (
-            <p style={{ color: 'var(--danger)', margin: 0 }}>
-              Couldn't send that — please try again in a moment.
-            </p>
+          {status.type === 'error' && (
+            <p style={{ color: 'var(--danger)', margin: 0 }}>{status.message}</p>
           )}
         </form>
       </div>

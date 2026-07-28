@@ -1,9 +1,9 @@
 import axios from 'axios';
 
-// Set VITE_API_URL in your .env (local) and in Render's frontend env vars
-// (production) to point at your deployed Django backend, e.g.:
-//   VITE_API_URL=https://your-backend.onrender.com/api/
-const baseURL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api/';
+// In local development, Vite proxies /api requests to the Django backend.
+// For production, set VITE_API_URL to your deployed backend URL, e.g.:
+//   VITE_API_URL=https://your-backend.onrender.com/api
+const baseURL = import.meta.env.VITE_API_URL || '/api';
 
 const API = axios.create({
   baseURL,
