@@ -5,13 +5,13 @@ import logo from '../assets/logo.svg';
 import './MainLayouts.css';
 
 const tabs = [
-  { to: '/', label: 'Home.jsx', end: true },
-  { to: '/about', label: 'About.jsx' },
-  { to: '/projects', label: 'Projects.jsx' },
-  { to: '/skills', label: 'Skills.jsx' },
-  { to: '/experience', label: 'Experience.jsx' },
-  { to: '/education', label: 'Education.jsx' },
-  { to: '/contact', label: 'Contact.jsx' },
+  { to: '/', label: 'Home', end: true },
+  { to: '/about', label: 'About' },
+  { to: '/projects', label: 'Projects' },
+  { to: '/skills', label: 'Skills' },
+  { to: '/experience', label: 'Experience' },
+  { to: '/education', label: 'Education' },
+  { to: '/contact', label: 'Contact' },
 ];
 
 const MainLayouts = ({ darkMode, toggleDarkMode }) => {
